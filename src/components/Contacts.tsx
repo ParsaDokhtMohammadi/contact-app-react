@@ -1,5 +1,6 @@
 import { useState } from "react"
 import type { contactType } from "../types/Contact.type"
+import ContactsList from "./ContactsList"
 
 
 
@@ -30,6 +31,7 @@ const Contacts = () => {
                 <input type="number" name="phone" placeholder="phone number" value={contact.phone} onChange={changeHandler}/>
                 <button onClick={addHandler}>add contact</button>
             </div>
+            <ContactsList contacts={contacts}/>
         </div>
     )
 
