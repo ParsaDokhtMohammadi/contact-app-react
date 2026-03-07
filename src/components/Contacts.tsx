@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { contactType } from "../types/Contact.type"
 import ContactsList from "./ContactsList"
+import { inputs } from "../constants/inputs"
 
 
 
@@ -13,6 +14,7 @@ const Contacts = () => {
         email:"",
         phone:""
     })
+
 
     const changeHandler = (e:any) => {
         const name = e.target.name
@@ -31,10 +33,7 @@ const Contacts = () => {
     return (
         <div>
             <div>
-                <input type="text" name="name"  placeholder="name" value={contact.name}  onChange={changeHandler}/>
-                <input type="text" name="lastName" placeholder="last name" value={contact.lastName}  onChange={changeHandler}/>
-                <input type="email" name="email" placeholder="email" value={contact.email} onChange={changeHandler}/>
-                <input type="number" name="phone" placeholder="phone number" value={contact.phone} onChange={changeHandler}/>
+                {inputs.map((i)=>(<input key={i.id} type={i.type} name={i.name} placeholder={i.placeHolder} value={contact[i.name]} onChange={changeHandler}></input>))}
                 <button onClick={addHandler}>add contact</button>
             </div>
             <div>{alert && <p>{alert}</p>}</div>
