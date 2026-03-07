@@ -6,6 +6,7 @@ import ContactsList from "./ContactsList"
 
 const Contacts = () => {
     const [contacts , setContacts] = useState<Array<contactType>>([])
+    const [alert , setAlert] = useState<string>("")
     const [contact , setContact] = useState<contactType>({
         name:"",
         lastName:"",
@@ -19,6 +20,11 @@ const Contacts = () => {
         setContact(contact=>({...contact,[name]:value}))
     }
     const addHandler = () => {
+        if(!contact.email||!contact.lastName||!contact.name||!contact.phone){
+            setAlert("enter valid data!")
+            return
+        }
+        setAlert("")
         setContacts(contacts=>([...contacts,contact]))
         setContact({name:"",email:"",phone:"",lastName:""})
     }
@@ -31,6 +37,7 @@ const Contacts = () => {
                 <input type="number" name="phone" placeholder="phone number" value={contact.phone} onChange={changeHandler}/>
                 <button onClick={addHandler}>add contact</button>
             </div>
+            <div>{alert && <p>{alert}</p>}</div>
             <ContactsList contacts={contacts}/>
         </div>
     )
