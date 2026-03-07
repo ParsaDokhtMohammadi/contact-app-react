@@ -1,13 +1,10 @@
 import { useState } from "react"
+import type { contactType } from "../types/Contact.type"
 
-type contactType = {
-    name:string,
-    lastName:string,
-    email:string,
-    phone:string
-}
+
 
 const Contacts = () => {
+    const [contacts , setContacts] = useState<Array<contactType>>([])
     const [contact , setContact] = useState<contactType>({
         name:"",
         lastName:"",
@@ -21,8 +18,8 @@ const Contacts = () => {
         setContact(contact=>({...contact,[name]:value}))
     }
     const addHandler = () => {
-        console.log(contact);
-        
+        setContacts(contacts=>([...contacts,contact]))
+        setContact({name:"",email:"",phone:"",lastName:""})
     }
     return (
         <div>
