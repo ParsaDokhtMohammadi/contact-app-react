@@ -3,7 +3,7 @@ import type { contactType } from "../types/Contact.type"
 import ContactsList from "./ContactsList"
 import { inputs } from "../constants/inputs"
 import { v4 as uuidv4 } from "uuid"
-
+import styles from "./contacts.module.css"
 
 
 const Contacts = () => {
@@ -38,12 +38,12 @@ const Contacts = () => {
         setContact({ id: "", name: "", email: "", phone: "", lastName: "" })
     }
     return (
-        <div>
-            <div>
+        <div className={styles.container}>
+            <div className={styles.form}>
                 {inputs.map((i) => (<input key={i.id} type={i.type} name={i.name} placeholder={i.placeHolder} value={contact[i.name]} onChange={changeHandler}></input>))}
                 <button onClick={addHandler}>add contact</button>
             </div>
-            <div>{alert && <p>{alert}</p>}</div>
+            <div className={styles.alert}>{alert && <p>{alert}</p>}</div>
             <ContactsList contacts={contacts} deleteHandler={deleteHandler}/>
         </div>
     )
