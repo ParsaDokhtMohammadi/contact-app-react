@@ -1,4 +1,5 @@
 import type { contactType } from "../types/Contact.type"
+import ContactItem from "./ContactItem"
 
 
 const ContactsList = ({ contacts }: { contacts: Array<contactType> }) => {
@@ -6,12 +7,7 @@ const ContactsList = ({ contacts }: { contacts: Array<contactType> }) => {
         <div>
             <h3>Contacts List</h3>
             {contacts.length!==0 ?(<ul>
-                {contacts.map(contact => (<li key={contact.id}>
-                    <p>{contact.name} {contact.lastName}</p>
-                    <p><span>email</span>{contact.email}</p>
-                    <p><span>phone</span>{contact.phone}</p>
-                    <button>delete</button>
-                </li>))}
+                {contacts.map(contact => (<ContactItem key={contact.id} contact={contact}/>))}
             </ul>) : (<p>no contacts yet</p>) }
             
         </div>
