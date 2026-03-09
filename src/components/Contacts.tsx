@@ -2,6 +2,7 @@ import { useState } from "react"
 import type { contactType } from "../types/Contact.type"
 import ContactsList from "./ContactsList"
 import { inputs } from "../constants/inputs"
+import {v4 as uuidv4} from "uuid"
 
 
 
@@ -9,6 +10,7 @@ const Contacts = () => {
     const [contacts , setContacts] = useState<Array<contactType>>([])
     const [alert , setAlert] = useState<string>("")
     const [contact , setContact] = useState<contactType>({
+        id:"",
         name:"",
         lastName:"",
         email:"",
@@ -27,8 +29,9 @@ const Contacts = () => {
             return
         }
         setAlert("")
-        setContacts(contacts=>([...contacts,contact]))
-        setContact({name:"",email:"",phone:"",lastName:""})
+        const newContact = {...contact , id:uuidv4()}
+        setContacts(contacts=>([...contacts,newContact]))
+        setContact({id:"",name:"",email:"",phone:"",lastName:""})
     }
     return (
         <div>
